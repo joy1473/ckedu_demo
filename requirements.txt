@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+motor
+pymongo
+discord.py
+aiohttp
+jinja2
+openai

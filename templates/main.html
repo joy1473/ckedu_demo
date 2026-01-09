@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUA.ai - Level Up Asset</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- 기본 파비콘 -->
+    <link rel="icon" href="/static/icon-192.png" type="image/png">
+
+    <!-- Android Chrome 아이콘 -->
+    <link rel="icon" sizes="192x192" href="/static/icon-192.png">
+    <link rel="icon" sizes="512x512" href="/static/icon-512.png">
+
+    <!-- Apple Touch Icon (iOS 홈화면 추가 시) -->
+    <link rel="apple-touch-icon" href="/static/icon-180.png">
+
+    <!-- 마스크 가능한 아이콘 (Chrome Android 원형 아이콘 지원) -->
+    <link rel="mask-icon" href="/static/icon-maskable.png" color="#007bff">
+
+    <!-- 테마 색상 -->
+    <meta name="theme-color" content="#007bff">
+    <meta name="msapplication-TileColor" content="#007bff">
+
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 50px;
+        }
+
+        /* 반응형 그리드: 화면 작아지면 1~5열 자동 조정 */
+        .persona-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        /* 카드 스타일 */
+        .persona-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+        }
+        .persona-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .persona-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* 툴팁 스타일 (호버 시만 표시) */
+        .tooltip {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .persona-card:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        footer {
+            margin-top: 80px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LUA.ai</h1>
+            <p>Level Up Asset — 당신의 자산을 레벨업하세요<br>
+               나와 맞는 투자 페르소나를 선택하세요</p>
+        </header>
+
+        <div class="persona-grid">
+            {% for persona in personas %}
+            <a href="/select_persona/{{ persona.user_id }}" class="persona-card">
+                <img src="{{ persona.profile_image }}" alt="{{ persona.persona_name }}">
+                <div class="tooltip">
+                    {{ persona.persona_name }}<br>
+                    {{ persona.persona_desc }}<br>
+                    고객: {{ persona.account_holder_name }}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <footer>
+            <p>
+                © 2026 LUA.ai — Made with ❤️ and <a href="/docs">FastAPI</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
